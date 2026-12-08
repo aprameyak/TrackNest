@@ -1,35 +1,60 @@
 # TrackNest
 
-![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white&style=for-the-badge)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white&style=for-the-badge)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge)
-![Hibernate](https://img.shields.io/badge/Hibernate-59666C?logo=hibernate&logoColor=white&style=for-the-badge)
-![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white&style=for-the-badge)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=for-the-badge)
+A REST API for managing users and their music tracks.
 
-## About
+## Overview
 
-**TrackNest** is a production-ready REST API for managing users and their associated music tracks. Built with **Java, Spring Boot, and PostgreSQL**, it exposes full CRUD endpoints for both `User` and `Track` resources, models their relationship with JPA, and is containerized with Docker for deployment on Render.
+TrackNest is a Spring Boot service with full CRUD endpoints for users and tracks. It models the relationship between them with JPA, stores data in PostgreSQL and ships as a Docker image deployed to Render.
 
 ## Features
 
-- Full CRUD endpoints for `User` and `Track` resources with a publicly accessible API
-- `@OneToMany` / `@ManyToOne` JPA relationships with cascade delete and orphan removal
-- PostgreSQL persistence via Spring Data JPA (Hibernate) with H2 available for local testing
-- Controller → Service → Repository layered architecture for clean separation of concerns
-- Jackson annotations on models to prevent JSON serialization cycles
-- Docker containerization for consistent local and cloud environments
-- Deployed to Render with a cloud-hosted PostgreSQL database
+- CRUD endpoints for `User` and `Track`
+- `@OneToMany` and `@ManyToOne` relationships with cascade delete and orphan removal
+- PostgreSQL through Spring Data JPA and Hibernate, with H2 available for local testing
+- Controller, service and repository layers
+- Jackson annotations that prevent JSON serialization cycles
+- Docker image for local and cloud environments
 
-## Technology Stack
+## Tech Stack
 
-- **Language**: Java 17
-- **Framework**: Spring Boot 3.5
-- **Database**: PostgreSQL
-- **ORM**: Hibernate (JPA)
-- **Build**: Maven
-- **Containerization**: Docker
+- **Language:** Java 17
+- **Framework:** Spring Boot 3.5, Spring Data JPA, Hibernate
+- **Database:** PostgreSQL
+- **Tools:** Maven, Docker, Render
 
-## Deployment
+## Architecture
 
-Visit the live API at [https://tracknest-i73t.onrender.com](https://tracknest-i73t.onrender.com)
+A layered Spring Boot app under `com.example.demo`: `controller` (`UserController`, `TrackController`), `service`, `repository` and `model`. Database settings live in `src/main/resources/application.properties`, and the `Dockerfile` builds the app with Maven and runs the packaged jar.
+
+## Getting Started
+
+### Prerequisites
+
+- JDK 17
+- Maven (or the included `mvnw`)
+- A PostgreSQL database
+- Docker (optional)
+
+### Installation
+
+```sh
+git clone https://github.com/aprameyak/TrackNest.git
+cd TrackNest
+./mvnw clean package
+```
+
+### Usage
+
+Configure the datasource in `application.properties`, then run:
+
+```sh
+./mvnw spring-boot:run
+```
+
+Or build the image with `docker build -t tracknest .`.
+
+Live API: https://tracknest-i73t.onrender.com
+
+## License
+
+MIT. See [LICENSE](LICENSE).
